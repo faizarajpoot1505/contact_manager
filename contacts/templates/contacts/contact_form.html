@@ -1,0 +1,12 @@
+{% extends 'contacts/base.html' %}
+{% block content %}
+<h1>{{ form.instance.pk|yesno:"Edit Contact,Add Contact" }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<br>
+<a href="{% url 'contact_list' %}">Back to Contact List</a>
+{% endblock %}

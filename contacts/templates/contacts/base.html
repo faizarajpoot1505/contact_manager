@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Management</title>
+    <style>
+        /* General container */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 25px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* Search form */
+        form input[name="q"] {
+            width: 70%;
+            padding: 8px 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        form button {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            background-color: #508752ff;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        form button:hover {
+            background-color: #90c692ff;
+        }
+
+        /* Add contact link as button */
+        a[href$="add/"] {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background-color: #7797b1ff;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        a[href$="add/"]:hover {
+            background-color: #97b5d2ff;
+        }
+
+        /* Contact list */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #90c792ff;
+            transition: 0.2s;
+        }
+
+        li:hover {
+            background-color: #e9ecef;
+        }
+
+        /* Edit/Delete links */
+        li a {
+            display: inline-block;
+            margin: 5px 5px 0 0;
+            padding: 5px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 0.9em;
+            transition: 0.3s;
+        }
+
+        li a[href*="edit"] {
+            background-color: #938276ff;
+        }
+
+        li a[href*="edit"]:hover {
+            background-color: #938276ff;
+        }
+
+        li a[href*="delete"] {
+            background-color: #f3a1a1ff;
+        }
+
+        li a[href*="delete"]:hover {
+            background-color: #857575ff;
+        }
+
+        /* Messages */
+        .message {
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

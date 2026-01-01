@@ -1,0 +1,26 @@
+{% extends 'contacts/base.html' %}
+{% block content %}
+<h1>Contacts</h1>
+
+<form method="get">
+    <input type="text" name="q" placeholder="Search..." value="{{ query }}">
+    <button type="submit">Search</button>
+</form>
+<br>
+
+<a href="{% url 'add_contact' %}">Add New Contact</a>
+<br>
+<ul>
+    {% for contact in contacts %}
+        <li>
+            {{ contact.name }} - {{ contact.email }} - {{ contact.phone }}
+            <br>
+            <a href="{% url 'edit_contact' contact.pk %}">Edit</a>
+            <br>
+            <a href="{% url 'delete_contact' contact.pk %}">Delete</a>
+        </li>
+    {% empty %}
+        <li>No contacts found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
