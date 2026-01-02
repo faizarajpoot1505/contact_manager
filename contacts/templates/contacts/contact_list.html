@@ -3,8 +3,9 @@
 <h1>Contacts</h1>
 
 <form method="get">
-    <input type="text" name="q" placeholder="Search..." value="{{ query }}">
+    <input type="text" name="s" placeholder="Search..." value="{{ search_text }}">
     <button type="submit">Search</button>
+    
 </form>
 <br>
 
@@ -23,4 +24,6 @@
         <li>No contacts found.</li>
     {% endfor %}
 </ul>
+
+
 {% endblock %}

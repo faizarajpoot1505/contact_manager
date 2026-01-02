@@ -1,9 +1,10 @@
 from django.urls import path
-from . import views
+from .views import ContactListView, AddContactView, EditContactView, DeleteContactView
+
 
 urlpatterns = [
-    path('', views.contact_list, name='contact_list'),
-    path('add/', views.add_contact, name='add_contact'),
-    path('edit/<int:pk>/', views.edit_contact, name='edit_contact'),
-    path('delete/<int:pk>/', views.delete_contact, name='delete_contact'),
+    path('', ContactListView.as_view(), name='contact_list'),
+    path('add/', AddContactView.as_view(), name='add_contact'),
+    path('edit/<int:pk>/', EditContactView.as_view(), name='edit_contact'),
+    path('delete/<int:pk>/', DeleteContactView.as_view(), name='delete_contact'),
 ]

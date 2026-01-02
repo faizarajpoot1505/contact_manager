@@ -6,9 +6,3 @@ class ContactForm(forms.ModelForm):
         model = Contact
         fields = ['name', 'email', 'phone']
 
-    # Optional custom validation
-    def clean_phone(self):
-        phone = self.cleaned_data.get('phone')
-        if len(str(phone)) != 10:
-            raise forms.ValidationError("Phone number must be 10 digits")
-        return phone
